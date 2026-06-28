@@ -1,5 +1,4 @@
-artifacts/
 inference_tmp/
 .ipynb_checkpoints/
 __pycache__/
-*.pkl
+

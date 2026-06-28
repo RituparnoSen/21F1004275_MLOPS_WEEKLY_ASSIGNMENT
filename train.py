@@ -1,25 +1,18 @@
 import pandas as pd
 import joblib
-from sklearn.model_selection import train_test_split
+
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
 
-from datetime import datetime
-import os
-import subprocess
-
-BUCKET_NAME = "iris-mlops-21f1004275"
-
-# Read data from GCS
-df = pd.read_csv(
-    f"gs://{BUCKET_NAME}/data/iris.csv"
-)
+# Load dataset
+df = pd.read_csv("data/iris.csv")
 
 # Split features and target
-X = df.drop("species", axis=1)
-y = df["species"]
+X = df.drop("target", axis=1)
+y = df["target"]
 
-# Train/Test split
+# Train/Test Split
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -37,40 +30,14 @@ model = RandomForestClassifier(
 model.fit(X_train, y_train)
 
 # Evaluate
-preds = model.predict(X_test)
+predictions = model.predict(X_test)
+accuracy = accuracy_score(y_test, predictions)
 
-accuracy = accuracy_score(y_test, preds)
+print(f"Dataset size: {len(df)} rows")
 
-print(f"Accuracy: {accuracy}")
+print(f"Accuracy: {accuracy:.4f}")
 
-# Timestamp folder
-timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+# Save model
+joblib.dump(model, "artifacts/model.pkl")
 
-local_dir = f"artifacts/{timestamp}"
-
-os.makedirs(local_dir, exist_ok=True)
-
-# Save artifacts
-joblib.dump(model, f"{local_dir}/model.pkl")
-
-X_test.to_csv(f"{local_dir}/X_test.csv", index=False)
-
-y_test.to_csv(f"{local_dir}/y_test.csv", index=False)
-
-with open(f"{local_dir}/metrics.txt", "w") as f:
-    f.write(f"accuracy={accuracy}")
-
-# Upload to GCS
-subprocess.run(
-    [
-        "gcloud",
-        "storage",
-        "cp",
-        "--recursive",
-        local_dir,
-        f"gs://{BUCKET_NAME}/artifacts/"
-    ],
-    check=True
-)
-
-print("Artifacts uploaded")
+print("Model saved to artifacts/model.pkl")
