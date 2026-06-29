@@ -2,3 +2,4 @@ inference_tmp/
 .ipynb_checkpoints/
 __pycache__/
 
+/data
