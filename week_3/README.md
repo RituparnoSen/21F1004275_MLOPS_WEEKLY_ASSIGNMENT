@@ -40,3 +40,7 @@ Inference Results
 Sample 0 → Prediction = 0
 Sample 50 → Prediction = 1
 Sample 100 → Prediction = 2
+
+## Conclusion
+
+This assignment successfully integrates Feast into the IRIS machine learning pipeline. Unlike the previous implementation where the model directly accessed the dataset, the pipeline now retrieves features through Feast for both training and inference. This creates a production-oriented workflow where feature engineering is centralized, reusable and consistent across the entire ML lifecycle.
