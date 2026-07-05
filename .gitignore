@@ -1,6 +1,21 @@
-inference_tmp/
-.ipynb_checkpoints/
+# Python
 __pycache__/
+*.py[cod]
 
-/data
-/artifacts
+# Jupyter
+.ipynb_checkpoints/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+.venv/
+venv/
+
+# Temporary
+inference_tmp/
+
+# macOS
+.DS_Store
