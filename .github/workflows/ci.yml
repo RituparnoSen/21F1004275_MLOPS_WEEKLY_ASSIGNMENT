@@ -32,3 +32,22 @@ jobs:
       - name: Run tests
         run: |
           python -m pytest
+      - name: Setup CML
+        uses: iterative/setup-cml@v1
+
+      - name: Publish CML Report
+        if: github.event_name == 'pull_request'
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "# IRIS CI Report" > report.md
+          echo "" >> report.md
+          echo "## Test Summary" >> report.md
+          echo "- ✅ Data Validation Tests: Passed" >> report.md
+          echo "- ✅ Model Evaluation Tests: Passed" >> report.md
+          echo "" >> report.md
+          echo "## Pipeline" >> report.md
+          echo "- Training completed successfully." >> report.md
+          echo "- All pytest checks passed." >> report.md
+
+          cml comment create report.md
