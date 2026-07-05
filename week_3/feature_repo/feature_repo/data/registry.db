@@ -1,39 +1,39 @@
 
-?
-!
-sample"	sample_idJfeature_repo
-×Ï¥ÒÎî×Ï¥ÒÎî
 A
+!
+sample"	sample_idJfeature_repo
+„á¨Ò¨±…Ñ„á¨Ò¨±…Ñ
+C
 #
 __dummy"
-__dummy_idJfeature_repo
-×Ï¥ÒğŠú×Ï¥ÒğŠú1"$685af78f-e3ff-4726-af27-16a95c06f039*ÃÑ¥ÒØƒ‚‚2ş
-Ê
+__dummy_idJfeature_repo
+„á¨ÒĞÓ‘Ñ„á¨ÒĞÓ‘Ñ1"$6115c8a2-256b-422b-bd09-c9f6e9daf676*¬á¨Ò€¼¡2ÿ
+Ë
 iris_featuresfeature_reposample"
 sepal length (cm)"
 sepal width (cm)"
 petal length (cm)"
 petal width (cm)"
 
-target2€ç„:›event_timestamp*created_timestampZdata/iris.parquetŠ1feast.infra.offline_stores.file_source.FileSource¢iris_source’ÖÏ¥Ò€…Î"×Ï¥Ò°¸Ö@b
+target2€ç„:œevent_timestamp*created_timestampZdata/iris.parquetŠ1feast.infra.offline_stores.file_source.FileSource¢iris_source’„á¨ÒˆÍ°"„á¨Òà™ëĞ@b
 	sample_id’latest/
-×Ï¥ÒÀüƒÃÑ¥ÒÀèã
+„á¨ÒàƒœÑ¬á¨ÒÈ™û
 €òÖÊ€ÙÛÙ0R›
 ˜
 ,feast.infra.online_stores.sqlite.SqliteTable"h
-J/home/jupyter/week_2/week_3/feature_repo/feature_repo/data/online_store.dbfeature_repo_iris_featuresbªevent_timestamp*created_timestampZdata/iris.parquetŠ1feast.infra.offline_stores.file_source.FileSource¢iris_sourceªfeature_repo’ÖÏ¥Ò€…Î"×Ï¥Ò°¸ÖŠ.
+J/home/jupyter/week_2/week_3/feature_repo/feature_repo/data/online_store.dbfeature_repo_iris_featuresb«event_timestamp*created_timestampZdata/iris.parquetŠ1feast.infra.offline_stores.file_source.FileSource¢iris_sourceªfeature_repo’„á¨ÒˆÍ°"„á¨Òà™ëĞŠ.
 
 feature_repo
-ÖÏ¥Ò¸õ¦ÏÖÏ¥Ò¸õ¦Ï’Í
-Ê
-iris_featuresfeature_repo"feature_view*é
-Ê
+„á¨Ò°ÛŞ³„á¨Ò°ÛŞ³’Ñ
+Î
+iris_featuresfeature_repo"feature_view*ì
+Ë
 iris_featuresfeature_reposample"
 sepal length (cm)"
 sepal width (cm)"
 petal length (cm)"
 petal width (cm)"
 
-target2€ç„:›event_timestamp*created_timestampZdata/iris.parquetŠ1feast.infra.offline_stores.file_source.FileSource¢iris_source’ÖÏ¥Ò€…Î"×Ï¥Ò°¸Ö@b
-	sample_id’latest
-×Ï¥ÒÀüƒ×Ï¥ÒÀüƒ2×Ï¥Ò°¡±B$759d8169-c167-4fcc-be31-314602670e42
+target2€ç„:œevent_timestamp*created_timestampZdata/iris.parquetŠ1feast.infra.offline_stores.file_source.FileSource¢iris_source’„á¨ÒˆÍ°"„á¨Òà™ëĞ@b
+	sample_id’latest
+„á¨ÒàƒœÑ„á¨ÒàƒœÑ2„á¨ÒÀÖÑB$9463d6c8-a897-465b-aab6-6300258cdb2e

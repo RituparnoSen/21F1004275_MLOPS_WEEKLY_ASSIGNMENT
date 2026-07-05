@@ -8,7 +8,6 @@ from feast.types import Float32, Int64
 sample = Entity(
     name="sample",
     join_keys=["sample_id"],
-    value_type=Int64,
 )
 
 # Data Source
