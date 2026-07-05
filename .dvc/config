@@ -1,4 +1,0 @@
-[core]
-    remote = storage
-['remote "storage"']
-    url = gs://iris-mlops-21f1004275/dvc-storage
