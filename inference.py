@@ -1,54 +1,62 @@
-import pandas as pd
 import joblib
-import subprocess
-import os
 
-BUCKET_NAME = "iris-mlops-21f1004275"
+from feast import FeatureStore
 
-# Get latest artifact folder
-result = subprocess.check_output(
-    [
-        "gcloud",
-        "storage",
-        "ls",
-        f"gs://{BUCKET_NAME}/artifacts/"
-    ]
-)
+# -----------------------------
+# Load trained model
+# -----------------------------
+model = joblib.load("artifacts/model.pkl")
 
-folders = result.decode().strip().split("\n")
+# -----------------------------
+# Connect to Feast
+# -----------------------------
+store = FeatureStore(repo_path="feature_repo/feature_repo")
 
-latest_folder = sorted(folders)[-1]
+# -----------------------------
+# Choose sample IDs
+# -----------------------------
+sample_ids = [0, 50, 100]
 
-print("Using:", latest_folder)
-
-os.makedirs("inference_tmp", exist_ok=True)
-
-subprocess.run(
-    [
-        "gcloud",
-        "storage",
-        "cp",
-        "-r",
-        latest_folder,
-        "inference_tmp/"
+# -----------------------------
+# Fetch features from ONLINE store
+# -----------------------------
+online_features = store.get_online_features(
+    features=[
+        "iris_features:sepal length (cm)",
+        "iris_features:sepal width (cm)",
+        "iris_features:petal length (cm)",
+        "iris_features:petal width (cm)",
+        "iris_features:target",
     ],
-    check=True
-)
+    entity_rows=[
+        {"sample_id": sid}
+        for sid in sample_ids
+    ],
+).to_dict()
 
-folder_name = latest_folder.rstrip("/").split("/")[-1]
+# -----------------------------
+# Display retrieved features
+# -----------------------------
+print("\nRetrieved Features from Feast Online Store:\n")
 
-artifact_dir = f"inference_tmp/{folder_name}"
+for i, sid in enumerate(sample_ids):
 
-model = joblib.load(
-    f"{artifact_dir}/model.pkl"
-)
+    import pandas as pd
 
-X_test = pd.read_csv(
-    f"{artifact_dir}/X_test.csv"
-)
+    features_df = pd.DataFrame(
+        [{
+            "sepal length (cm)": online_features["sepal length (cm)"][i],
+            "sepal width (cm)": online_features["sepal width (cm)"][i],
+            "petal length (cm)": online_features["petal length (cm)"][i],
+            "petal width (cm)": online_features["petal width (cm)"][i],
+        }]
+    )
 
-preds = model.predict(X_test)
+    prediction = model.predict(features_df)[0]
 
-print("Predictions")
+    actual = online_features["target"][i]
 
-print(preds[:10])
+    print(f"Sample ID : {sid}")
+    print(f"Prediction: {prediction}")
+    print(f"Actual    : {actual}")
+    print("-" * 40)

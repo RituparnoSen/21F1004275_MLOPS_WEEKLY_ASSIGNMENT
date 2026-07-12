@@ -1,76 +1,81 @@
 import pandas as pd
 import joblib
-from sklearn.model_selection import train_test_split
+
+from feast import FeatureStore
+
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
 
-from datetime import datetime
-import os
-import subprocess
+# ------------------------------------
+# Connect to Feast Feature Store
+# ------------------------------------
+store = FeatureStore(repo_path="feature_repo/feature_repo")
 
-BUCKET_NAME = "iris-mlops-21f1004275"
+# ------------------------------------
+# Retrieve historical features
+# ------------------------------------
+entity_df = pd.read_parquet(
+    "feature_repo/feature_repo/data/iris.parquet"
+)[["sample_id", "event_timestamp"]]
 
-# Read data from GCS
-df = pd.read_csv(
-    f"gs://{BUCKET_NAME}/data/iris.csv"
-)
+training_df = store.get_historical_features(
+    entity_df=entity_df,
+    features=[
+        "iris_features:sepal length (cm)",
+        "iris_features:sepal width (cm)",
+        "iris_features:petal length (cm)",
+        "iris_features:petal width (cm)",
+        "iris_features:target",
+    ],
+).to_df()
 
-# Split features and target
-X = df.drop("species", axis=1)
-y = df["species"]
+print(f"Retrieved {len(training_df)} rows from Feast Offline Store")
 
-# Train/Test split
+# ------------------------------------
+# Prepare training data
+# ------------------------------------
+X = training_df[
+    [
+        "sepal length (cm)",
+        "sepal width (cm)",
+        "petal length (cm)",
+        "petal width (cm)",
+    ]
+]
+
+y = training_df["target"]
+
+# ------------------------------------
+# Train/Test Split
+# ------------------------------------
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
     test_size=0.2,
     random_state=42,
-    stratify=y
+    stratify=y,
 )
 
-# Train model
+# ------------------------------------
+# Train Model
+# ------------------------------------
 model = RandomForestClassifier(
     n_estimators=100,
-    random_state=42
+    random_state=42,
 )
 
 model.fit(X_train, y_train)
 
-# Evaluate
-preds = model.predict(X_test)
+predictions = model.predict(X_test)
 
-accuracy = accuracy_score(y_test, preds)
+accuracy = accuracy_score(y_test, predictions)
 
-print(f"Accuracy: {accuracy}")
+print(f"Accuracy: {accuracy:.4f}")
 
-# Timestamp folder
-timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+# ------------------------------------
+# Save Model
+# ------------------------------------
+joblib.dump(model, "artifacts/model.pkl")
 
-local_dir = f"artifacts/{timestamp}"
-
-os.makedirs(local_dir, exist_ok=True)
-
-# Save artifacts
-joblib.dump(model, f"{local_dir}/model.pkl")
-
-X_test.to_csv(f"{local_dir}/X_test.csv", index=False)
-
-y_test.to_csv(f"{local_dir}/y_test.csv", index=False)
-
-with open(f"{local_dir}/metrics.txt", "w") as f:
-    f.write(f"accuracy={accuracy}")
-
-# Upload to GCS
-subprocess.run(
-    [
-        "gcloud",
-        "storage",
-        "cp",
-        "--recursive",
-        local_dir,
-        f"gs://{BUCKET_NAME}/artifacts/"
-    ],
-    check=True
-)
-
-print("Artifacts uploaded")
+print("Model saved to artifacts/model.pkl")

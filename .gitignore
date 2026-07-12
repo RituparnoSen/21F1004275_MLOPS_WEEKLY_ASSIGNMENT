@@ -1,5 +1,27 @@
-artifacts/
-inference_tmp/
-.ipynb_checkpoints/
+# Feast generated files
+feature_repo/feature_repo/data/online_store.db
+feature_repo/feature_repo/data/registry.db
+# Feast generated databases
+feature_repo/feature_repo/data/registry.db
+feature_repo/feature_repo/data/online_store.db
+# Python
 __pycache__/
-*.pkl
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+.venv/
+venv/
+
+# Temporary
+inference_tmp/
+
+# macOS
+.DS_Store

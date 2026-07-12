@@ -1,4 +1,14 @@
 pandas
+numpy
 scikit-learn
 joblib
+
+feast
+dvc
+dvc-gs
+
+pytest
+
+pyarrow
+fsspec
 gcsfs
