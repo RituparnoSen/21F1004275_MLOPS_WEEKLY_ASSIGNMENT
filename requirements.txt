@@ -12,3 +12,6 @@ pytest
 pyarrow
 fsspec
 gcsfs
+
+Flask
+gunicorn
