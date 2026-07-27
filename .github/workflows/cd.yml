@@ -33,6 +33,9 @@ jobs:
 
       - name: Set up Cloud SDK
         uses: google-github-actions/setup-gcloud@v2
+      - name: Install GKE Auth Plugin
+        run: |
+          gcloud components install gke-gcloud-auth-plugin --quiet
 
       - name: Configure Docker
         run: |
@@ -45,7 +48,9 @@ jobs:
       - name: Push Docker Image
         run: |
           docker push ${GAR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${GAR_REPOSITORY}/${IMAGE_NAME}:${{ github.sha }}
-
+      - name: Enable GKE Auth Plugin
+        run: |
+          echo "USE_GKE_GCLOUD_AUTH_PLUGIN=True" >> $GITHUB_ENV
       - name: Get GKE Credentials
         run: |
           gcloud container clusters get-credentials ${GKE_CLUSTER} --zone ${GKE_ZONE}
