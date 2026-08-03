@@ -3,7 +3,7 @@ name: IRIS CD Pipeline
 on:
   push:
     branches:
-      - week_6
+      - week_7
 
 permissions:
   contents: read
@@ -53,5 +53,49 @@ jobs:
       - name: Deploy to GKE
         run: |
           kubectl set image deployment/iris-api \
-          iris-api=${GAR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${GAR_REPOSITORY}/${IMAGE_NAME}:${{ github.sha }}
+            iris-api=${GAR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${GAR_REPOSITORY}/${IMAGE_NAME}:${{ github.sha }}
           kubectl rollout status deployment/iris-api
+
+      - name: Install wrk
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wrk
+
+      - name: Create wrk POST Script
+        run: |
+          cat > post.lua <<'LUA'
+          wrk.method = "POST"
+
+          wrk.body = [[
+          {
+            "sepal_length": 5.1,
+            "sepal_width": 3.5,
+            "petal_length": 1.4,
+            "petal_width": 0.2
+          }
+          ]]
+
+          wrk.headers["Content-Type"] = "application/json"
+          LUA
+
+      - name: Wait for LoadBalancer IP
+        run: |
+          for i in {1..30}; do
+            EXTERNAL_IP=$(kubectl get svc iris-api -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+
+            if [ -n "$EXTERNAL_IP" ]; then
+              echo "EXTERNAL_IP=$EXTERNAL_IP" >> $GITHUB_ENV
+              echo "External IP: $EXTERNAL_IP"
+              exit 0
+            fi
+
+            echo "Waiting for LoadBalancer IP..."
+            sleep 10
+          done
+
+          echo "Timed out waiting for LoadBalancer IP."
+          exit 1
+
+      - name: Run Stress Test
+        run: |
+          wrk -t4 -c1000 -d30s --latency -s post.lua http://${{ env.EXTERNAL_IP }}/predict
