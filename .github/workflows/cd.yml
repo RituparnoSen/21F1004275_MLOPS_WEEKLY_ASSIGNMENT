@@ -16,6 +16,7 @@ env:
   GKE_CLUSTER: ${{ vars.GKE_CLUSTER }}
   GKE_ZONE: ${{ vars.GKE_ZONE }}
   IMAGE_NAME: iris-api
+  USE_GKE_GCLOUD_AUTH_PLUGIN: "True"
 
 jobs:
   deploy:
@@ -33,6 +34,11 @@ jobs:
 
       - name: Set up Cloud SDK
         uses: google-github-actions/setup-gcloud@v2
+
+      - name: Install GKE Auth Plugin
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y google-cloud-cli-gke-gcloud-auth-plugin
 
       - name: Configure Docker
         run: |
@@ -54,16 +60,16 @@ jobs:
         run: |
           kubectl set image deployment/iris-api \
             iris-api=${GAR_LOCATION}-docker.pkg.dev/${PROJECT_ID}/${GAR_REPOSITORY}/${IMAGE_NAME}:${{ github.sha }}
+
           kubectl rollout status deployment/iris-api
 
       - name: Install wrk
         run: |
-          sudo apt-get update
           sudo apt-get install -y wrk
 
       - name: Create wrk POST Script
         run: |
-          cat > post.lua <<'LUA'
+          cat > post.lua <<'EOF'
           wrk.method = "POST"
 
           wrk.body = [[
@@ -76,7 +82,7 @@ jobs:
           ]]
 
           wrk.headers["Content-Type"] = "application/json"
-          LUA
+          EOF
 
       - name: Wait for LoadBalancer IP
         run: |
