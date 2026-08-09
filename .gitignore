@@ -25,3 +25,10 @@ inference_tmp/
 
 # macOS
 .DS_Store
+
+# Week-specific virtual environments
+.venv-week*/
+
+# MLflow local tracking
+mlflow.db
+mlruns/
