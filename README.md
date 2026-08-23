@@ -1,175 +1,52 @@
-# Week 4 - Integrating Continuous Integration into the IRIS Pipeline
+# Week 10 – From MLOps to LLMOps: Fine-Tuning Gemini on the IRIS Pipeline
 
 ## Objective
 
-This assignment extends the IRIS Machine Learning pipeline by integrating **Continuous Integration (CI)** using **GitHub Actions**. The pipeline automatically validates data quality, evaluates model performance, and executes on every **push** and **pull request**, ensuring that code changes do not break the ML workflow.
+This assignment extends the IRIS ML pipeline from traditional MLOps into LLMOps by applying supervised fine-tuning to a Gemini model using Vertex AI.
+
+The experiment compares two representations of the same IRIS dataset:
+
+- **v1 – Raw Feature Representation:** feature values are provided directly as text.
+- **v2 – Natural Language Representation:** the same measurements are expressed as a natural-language description.
+
+Both representations are used to fine-tune the same cost-efficient Gemini model with the same training configuration. The resulting models are evaluated on the same held-out test set.
 
 ---
 
-## Project Structure
+## LLMOps Lifecycle
 
-```
-.
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── artifacts/
-│   └── model.pkl
-├── data/
-│   └── iris.csv
-├── feature_repo/
-│   └── feature_repo/
-│       ├── feature_definitions.py
-│       ├── feature_store.yaml
-│       └── data/
-├── tests/
-│   ├── test_data.py
-│   └── test_model.py
-├── notebooks/
-│   └── week_4.ipynb
-├── train.py
-├── inference.py
-├── pytest.ini
-├── requirements.txt
-└── README.md
-```
-
----
-
-## Workflow
-
-```
-Git Push / Pull Request
-          │
-          ▼
-GitHub Actions
-          │
-          ▼
-Install Dependencies
-          │
-          ▼
-DVC Pull
-          │
-          ▼
-Train Model
-          │
-          ▼
-Run Pytest
-          │
-          ▼
-Generate CI Report
-          │
-          ▼
-Comment on Pull Request
-```
-
----
-
-## Task 1 – Data Validation Tests
-
-Implemented automated data validation tests using **pytest**.
-
-The tests verify:
-
-- Dataset shape
-- Missing values
-- Expected feature columns
-- Feature data types
-- Valid feature ranges
-
----
-
-## Task 2 – Model Evaluation Tests
-
-Implemented model evaluation tests that verify:
-
-- Model loads successfully
-- Predictions can be generated
-- Prediction output size is correct
-- Model accuracy remains above the minimum threshold
-
----
-
-## Task 3 – GitHub Actions Integration
-
-Configured GitHub Actions to automatically execute the pipeline.
-
-The workflow performs:
-
-1. Checkout repository
-2. Install Python dependencies
-3. Execute DVC pull
-4. Train the model
-5. Run the pytest suite
-6. Generate a CI report
-
----
-
-## Task 4 – Continuous Integration
-
-The workflow is configured to execute automatically on:
-
-- Every Push
-- Every Pull Request
-
-This ensures every code change is validated before merging.
-
----
-
-## Task 5 – Pull Request Reporting
-
-A summary report is generated during CI execution and published on Pull Requests using GitHub Actions.
-
----
-
-## Task 6 – Pull Request Merge
-
-A Pull Request was created from the **week_4** branch into the **main** branch.
-
-The GitHub Actions workflow executed automatically on the Pull Request before merging.
-
----
-
-## Running Locally
-
-Train the model
-
-```bash
-python train.py
-```
-
-Run inference
-
-```bash
-python inference.py
-```
-
-Execute tests
-
-```bash
-python -m pytest
-```
-
----
-
-## Results
-
-- GitHub Actions CI configured
-- Automated data validation tests
-- Automated model evaluation tests
-- CI triggered on every push and pull request
-- Pull request report generated automatically
-- All tests passing
-
----
-
-## Technologies Used
-
-- Python
-- Feast
-- DVC
-- GitHub Actions
-- Pytest
-- Scikit-learn
-- Joblib
-- Google Cloud Storage
+```text
+IRIS Dataset
+     │
+     ▼
+Data Preparation
+     │
+     ├───────────────┐
+     ▼               ▼
+v1 Raw             v2 Description
+     │               │
+     ▼               ▼
+JSONL Dataset      JSONL Dataset
+     │               │
+     └───────┬───────┘
+             ▼
+      Upload to GCS
+             │
+             ▼
+     Vertex AI Fine-Tuning
+             │
+       ┌─────┴─────┐
+       ▼           ▼
+   Gemini v1    Gemini v2
+       │           │
+       └─────┬─────┘
+             ▼
+       Held-out Test Set
+             │
+             ▼
+       Model Evaluation
+             │
+             ├── Accuracy
+             ├── Precision
+             ├── Recall
+             └── Format Compliance
