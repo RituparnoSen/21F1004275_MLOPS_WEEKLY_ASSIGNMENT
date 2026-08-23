@@ -115,7 +115,11 @@ def generate(endpoint, prompt):
         timeout=120,
     )
 
-    response.raise_for_status()
+    if response.status_code >= 400:
+        print("Vertex AI request failed")
+        print("HTTP status:", response.status_code)
+        print("Response body:", response.text)
+        response.raise_for_status()
 
     data = response.json()
 
