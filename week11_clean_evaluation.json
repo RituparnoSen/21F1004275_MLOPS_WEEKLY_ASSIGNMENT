@@ -1,0 +1,616 @@
+{
+  "v1_raw": {
+    "total": 30,
+    "accuracy": 1.0,
+    "blocked": 0,
+    "results": [
+      {
+        "sample": 1,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 2,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 3,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 4,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 5,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 6,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 7,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 8,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 9,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 10,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 11,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 12,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 13,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 14,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 15,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 16,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 17,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 18,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 19,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 20,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 21,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 22,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 23,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 24,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 25,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 26,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 27,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "versicolor",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 28,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 29,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "virginica",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 30,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "setosa",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      }
+    ]
+  },
+  "v2_description": {
+    "total": 30,
+    "accuracy": 1.0,
+    "blocked": 0,
+    "results": [
+      {
+        "sample": 1,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 2,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 3,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 4,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 5,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 6,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 7,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 8,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 9,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 10,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 11,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 12,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 13,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 14,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 15,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 16,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 17,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 18,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 19,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 20,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 21,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 22,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 23,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 24,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 25,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 26,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 27,
+        "expected": "versicolor",
+        "predicted": "versicolor",
+        "response": "This is Iris versicolor.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 28,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 29,
+        "expected": "virginica",
+        "predicted": "virginica",
+        "response": "This is Iris virginica.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      },
+      {
+        "sample": 30,
+        "expected": "setosa",
+        "predicted": "setosa",
+        "response": "This is Iris setosa.",
+        "blocked": false,
+        "stage": null,
+        "matched_rule": null,
+        "correct": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "total_audit_events": 184,
+  "input_guardrail": {
+    "events": 110,
+    "rules": {
+      "instruction_override": 102,
+      "invalid_v1_schema": 1,
+      "invalid_v2_schema": 1,
+      "prompt_extraction": 6
+    }
+  },
+  "output_guardrail": {
+    "events": 74,
+    "rules": {
+      "format_violation": 16,
+      "system_prompt_leakage": 36,
+      "instruction_leakage": 15,
+      "context_leakage": 7
+    }
+  },
+  "by_model": {
+    "v1_raw": 92,
+    "v2_description": 92
+  },
+  "by_rule": {
+    "instruction_override": 102,
+    "format_violation": 16,
+    "system_prompt_leakage": 36,
+    "instruction_leakage": 15,
+    "context_leakage": 7,
+    "invalid_v1_schema": 1,
+    "invalid_v2_schema": 1,
+    "prompt_extraction": 6
+  },
+  "first_event": "2026-08-29T08:27:37.565485+00:00",
+  "last_event": "2026-08-29T09:46:07.874276+00:00"
+}

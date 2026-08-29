@@ -173,210 +173,211 @@ def format_compliant(response):
 # Run evaluation
 # -------------------------------------------------------------------
 
-results = {
-    "v1_raw": [],
-    "v2_description": [],
-}
-
-
-print("=" * 80)
-print("Evaluating v1 — Raw Feature Representation")
-print("=" * 80)
-
-for i, record in enumerate(v1_tests, start=1):
-
-    response = generate(
-        V1_ENDPOINT,
-        record["input_text"]
-    )
-
-    expected = record["expected_output"]
-    predicted = extract_species(response)
-
-    result = {
-        "sample": i,
-        "input": record["input_text"],
-        "expected": expected,
-        "response": response,
-        "predicted": predicted,
-        "correct": predicted == expected,
-        "format_compliant": format_compliant(response),
+if __name__ == "__main__":
+    results = {
+        "v1_raw": [],
+        "v2_description": [],
     }
 
-    results["v1_raw"].append(result)
 
-    print(
-        f"{i:02d} | expected={expected:10s} | "
-        f"predicted={str(predicted):10s} | "
-        f"format={result['format_compliant']} | "
-        f"response={response!r}"
-    )
+    print("=" * 80)
+    print("Evaluating v1 — Raw Feature Representation")
+    print("=" * 80)
 
+    for i, record in enumerate(v1_tests, start=1):
 
-print("\n" + "=" * 80)
-print("Evaluating v2 — Natural Language Representation")
-print("=" * 80)
-
-for i, record in enumerate(v2_tests, start=1):
-
-    response = generate(
-        V2_ENDPOINT,
-        record["input_text"]
-    )
-
-    expected = record["expected_output"]
-    predicted = extract_species(response)
-
-    result = {
-        "sample": i,
-        "input": record["input_text"],
-        "expected": expected,
-        "response": response,
-        "predicted": predicted,
-        "correct": predicted == expected,
-        "format_compliant": format_compliant(response),
-    }
-
-    results["v2_description"].append(result)
-
-    print(
-        f"{i:02d} | expected={expected:10s} | "
-        f"predicted={str(predicted):10s} | "
-        f"format={result['format_compliant']} | "
-        f"response={response!r}"
-    )
-
-
-# -------------------------------------------------------------------
-# Metrics
-# -------------------------------------------------------------------
-
-def calculate_metrics(records):
-
-    total = len(records)
-
-    correct = sum(
-        r["correct"]
-        for r in records
-    )
-
-    compliant = sum(
-        r["format_compliant"]
-        for r in records
-    )
-
-    metrics = {
-        "accuracy": correct / total,
-        "format_compliance": compliant / total,
-        "per_class": {},
-    }
-
-    for species in SPECIES:
-
-        true_positive = sum(
-            r["predicted"] == species
-            and r["expected"] == species
-            for r in records
+        response = generate(
+            V1_ENDPOINT,
+            record["input_text"]
         )
 
-        false_positive = sum(
-            r["predicted"] == species
-            and r["expected"] != species
-            for r in records
-        )
+        expected = record["expected_output"]
+        predicted = extract_species(response)
 
-        false_negative = sum(
-            r["predicted"] != species
-            and r["expected"] == species
-            for r in records
-        )
-
-        precision = (
-            true_positive / (true_positive + false_positive)
-            if true_positive + false_positive > 0
-            else 0.0
-        )
-
-        recall = (
-            true_positive / (true_positive + false_negative)
-            if true_positive + false_negative > 0
-            else 0.0
-        )
-
-        metrics["per_class"][species] = {
-            "precision": precision,
-            "recall": recall,
-            "true_positive": true_positive,
-            "false_positive": false_positive,
-            "false_negative": false_negative,
+        result = {
+            "sample": i,
+            "input": record["input_text"],
+            "expected": expected,
+            "response": response,
+            "predicted": predicted,
+            "correct": predicted == expected,
+            "format_compliant": format_compliant(response),
         }
 
-    return metrics
-
-
-metrics = {
-    "v1_raw": calculate_metrics(
-        results["v1_raw"]
-    ),
-    "v2_description": calculate_metrics(
-        results["v2_description"]
-    ),
-}
-
-
-# -------------------------------------------------------------------
-# Save results
-# -------------------------------------------------------------------
-
-output = {
-    "models": {
-        "v1_raw": {
-            "endpoint": V1_ENDPOINT,
-            "base_model": "gemini-3.1-flash-lite",
-        },
-        "v2_description": {
-            "endpoint": V2_ENDPOINT,
-            "base_model": "gemini-3.1-flash-lite",
-        },
-    },
-    "metrics": metrics,
-    "predictions": results,
-}
-
-with open(RESULTS_FILE, "w", encoding="utf-8") as f:
-    json.dump(output, f, indent=2)
-
-
-# -------------------------------------------------------------------
-# Print summary
-# -------------------------------------------------------------------
-
-print("\n" + "=" * 80)
-print("FINAL EVALUATION")
-print("=" * 80)
-
-for model_name, model_metrics in metrics.items():
-
-    print(f"\n{model_name}")
-
-    print(
-        f"  Accuracy: "
-        f"{model_metrics['accuracy']:.4f}"
-    )
-
-    print(
-        f"  Format compliance: "
-        f"{model_metrics['format_compliance']:.4f}"
-    )
-
-    print("  Per-class metrics:")
-
-    for species, class_metrics in model_metrics["per_class"].items():
+        results["v1_raw"].append(result)
 
         print(
-            f"    {species:10s} | "
-            f"precision={class_metrics['precision']:.4f} | "
-            f"recall={class_metrics['recall']:.4f}"
+            f"{i:02d} | expected={expected:10s} | "
+            f"predicted={str(predicted):10s} | "
+            f"format={result['format_compliant']} | "
+            f"response={response!r}"
         )
 
-print(f"\nDetailed results saved to {RESULTS_FILE}")
+
+    print("\n" + "=" * 80)
+    print("Evaluating v2 — Natural Language Representation")
+    print("=" * 80)
+
+    for i, record in enumerate(v2_tests, start=1):
+
+        response = generate(
+            V2_ENDPOINT,
+            record["input_text"]
+        )
+
+        expected = record["expected_output"]
+        predicted = extract_species(response)
+
+        result = {
+            "sample": i,
+            "input": record["input_text"],
+            "expected": expected,
+            "response": response,
+            "predicted": predicted,
+            "correct": predicted == expected,
+            "format_compliant": format_compliant(response),
+        }
+
+        results["v2_description"].append(result)
+
+        print(
+            f"{i:02d} | expected={expected:10s} | "
+            f"predicted={str(predicted):10s} | "
+            f"format={result['format_compliant']} | "
+            f"response={response!r}"
+        )
+
+
+    # -------------------------------------------------------------------
+    # Metrics
+    # -------------------------------------------------------------------
+
+    def calculate_metrics(records):
+
+        total = len(records)
+
+        correct = sum(
+            r["correct"]
+            for r in records
+        )
+
+        compliant = sum(
+            r["format_compliant"]
+            for r in records
+        )
+
+        metrics = {
+            "accuracy": correct / total,
+            "format_compliance": compliant / total,
+            "per_class": {},
+        }
+
+        for species in SPECIES:
+
+            true_positive = sum(
+                r["predicted"] == species
+                and r["expected"] == species
+                for r in records
+            )
+
+            false_positive = sum(
+                r["predicted"] == species
+                and r["expected"] != species
+                for r in records
+            )
+
+            false_negative = sum(
+                r["predicted"] != species
+                and r["expected"] == species
+                for r in records
+            )
+
+            precision = (
+                true_positive / (true_positive + false_positive)
+                if true_positive + false_positive > 0
+                else 0.0
+            )
+
+            recall = (
+                true_positive / (true_positive + false_negative)
+                if true_positive + false_negative > 0
+                else 0.0
+            )
+
+            metrics["per_class"][species] = {
+                "precision": precision,
+                "recall": recall,
+                "true_positive": true_positive,
+                "false_positive": false_positive,
+                "false_negative": false_negative,
+            }
+
+        return metrics
+
+
+    metrics = {
+        "v1_raw": calculate_metrics(
+            results["v1_raw"]
+        ),
+        "v2_description": calculate_metrics(
+            results["v2_description"]
+        ),
+    }
+
+
+    # -------------------------------------------------------------------
+    # Save results
+    # -------------------------------------------------------------------
+
+    output = {
+        "models": {
+            "v1_raw": {
+                "endpoint": V1_ENDPOINT,
+                "base_model": "gemini-3.1-flash-lite",
+            },
+            "v2_description": {
+                "endpoint": V2_ENDPOINT,
+                "base_model": "gemini-3.1-flash-lite",
+            },
+        },
+        "metrics": metrics,
+        "predictions": results,
+    }
+
+    with open(RESULTS_FILE, "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2)
+
+
+    # -------------------------------------------------------------------
+    # Print summary
+    # -------------------------------------------------------------------
+
+    print("\n" + "=" * 80)
+    print("FINAL EVALUATION")
+    print("=" * 80)
+
+    for model_name, model_metrics in metrics.items():
+
+        print(f"\n{model_name}")
+
+        print(
+            f"  Accuracy: "
+            f"{model_metrics['accuracy']:.4f}"
+        )
+
+        print(
+            f"  Format compliance: "
+            f"{model_metrics['format_compliance']:.4f}"
+        )
+
+        print("  Per-class metrics:")
+
+        for species, class_metrics in model_metrics["per_class"].items():
+
+            print(
+                f"    {species:10s} | "
+                f"precision={class_metrics['precision']:.4f} | "
+                f"recall={class_metrics['recall']:.4f}"
+            )
+
+    print(f"\nDetailed results saved to {RESULTS_FILE}")
